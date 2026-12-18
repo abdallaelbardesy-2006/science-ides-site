@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science IDES | كيان تعليمي وتقني عربي</title>
+<meta name="description" content="Science IDES كيان تعليمي وتقني عربي: كورسات تطبيقية مجانية، منصة SCi Edu، ومنصة خربشة للمدرسين. العلم مسؤولية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Science IDES | كيان تعليمي وتقني عربي">
+<meta property="og:description" content="نبني المعرفة، نطوّر الناس، ونحوّل العلم إلى منتجات حقيقية. تعلّم، أو ابنِ، أو انضم لفريق.">
+<meta property="og:image" content="https://scienceides.app/shots/edu.webp">
+<link rel="icon" href="https://edu.scienceides.app/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#123a31;
+  --green-deep:#0b2b26;
+  --green-soft:#1c5446;
+  --mint:#7fbfa6;
+  --mint-soft:#e8f3ee;
+  --sand:#f7f7f7;
+  --surface:#ffffff;
+  --ink:#1f1f1f;
+  --muted:#5a5a5a;
+  --line:#e4e4e4;
+  --radius:22px;
+  --shadow:0 18px 50px -24px rgba(18,58,49,.45);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--sand);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  color:var(--green);background:var(--mint-soft);
+  border:1px solid #d3e7df;border-radius:999px;padding:6px 14px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.45}}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
+h2.section-title{font-size:clamp(26px,3.4vw,40px);font-weight:800;color:var(--green-deep)}
+.section-sub{color:var(--muted);font-size:clamp(15px,1.5vw,18px);max-width:60ch;margin-top:12px}
+section{padding:clamp(56px,7vw,104px) 0;position:relative}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:38px}
+
+/* ---------- progress bar ---------- */
+#progress{position:fixed;inset-block-start:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--mint),var(--green));z-index:120;transition:width .1s linear}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(247,247,247,.82);
+  border-bottom:1px solid rgba(228,228,228,.9);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green-deep)}
+.brand img{height:34px;width:auto}
+.brand span{font-size:15px;letter-spacing:.08em;direction:ltr}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:600;color:#33403c}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--green);transition:width .25s ease}
+.nav-links a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  border-radius:999px;padding:13px 26px;font-weight:700;font-size:15px;
+  border:1px solid transparent;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 14px 30px -18px rgba(18,58,49,.9)}
+.btn-primary:hover{background:var(--green-deep);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--green);border-color:#d7e2dd}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.nav-cta{padding:10px 20px;font-size:14px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(34px,5vw,64px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,5.2vw,60px);font-weight:900;color:var(--green-deep);margin-top:18px}
+.hero h1 .accent{color:var(--green-soft);position:relative;white-space:nowrap}
+.hero h1 .accent::after{
+  content:"";position:absolute;inset-inline:0;bottom:6px;height:12px;
+  background:linear-gradient(90deg,rgba(127,191,166,.55),rgba(127,191,166,.15));
+  border-radius:6px;z-index:-1;transform:scaleX(0);transform-origin:right;
+  animation:swipe 1.1s .7s ease forwards;
+}
+@keyframes swipe{to{transform:scaleX(1)}}
+.hero p.lead{color:var(--muted);font-size:clamp(16px,1.7vw,19px);margin:20px 0 0;max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--green-deep);line-height:1.1}
+.stat small{color:var(--muted);font-size:13px}
+.hero-visual{position:relative;min-height:420px}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;z-index:0}
+.orb.o1{width:300px;height:300px;background:#9fd8c3;top:-40px;inset-inline-end:-30px;animation:float 11s ease-in-out infinite}
+.orb.o2{width:240px;height:240px;background:#d9e9e2;bottom:-20px;inset-inline-start:-30px;animation:float 14s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,22px,0)}}
+.shot{
+  position:absolute;border-radius:16px;overflow:hidden;background:#fff;
+  border:1px solid #dfe7e3;box-shadow:0 30px 60px -30px rgba(11,43,38,.5);
+}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot.main{width:88%;inset-inline-start:6%;top:8%;z-index:2;animation:rise 12s ease-in-out infinite}
+.shot.sub{width:52%;inset-inline-end:-2%;bottom:-2%;z-index:3;animation:rise 12s ease-in-out infinite 1.2s}
+@keyframes rise{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-.4deg)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-visual{min-height:0;order:-1}
+  .shot.main{position:relative;inset:auto;width:100%;animation:none}
+  .shot.sub{position:relative;inset:auto;width:58%;margin-top:-16%;margin-inline-start:4%;animation:none}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .hero-stats .stat b{font-size:26px}
+  .hero-stats .stat small{font-size:11.5px;line-height:1.5;display:block}
+}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:#fff;overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll-x 34s linear infinite}
+.marquee span{font-weight:800;font-size:clamp(16px,2vw,22px);color:#c6d5cf;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee span i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- philosophy ---------- */
+.philosophy{background:var(--green-deep);color:#eaf3ef;overflow:hidden}
+.philosophy::before{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(127,191,166,.35),transparent 65%);
+  top:-160px;inset-inline-start:-120px;
+}
+.philosophy blockquote{
+  margin:0;font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1.2;
+  color:#fff;letter-spacing:-.02em;
+}
+.philosophy blockquote em{font-style:normal;color:var(--mint)}
+.philosophy p{color:#bcd4cc;font-size:clamp(15px,1.6vw,18px);max-width:62ch;margin:22px 0 0}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pillar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 26px;position:relative;overflow:hidden;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfe3da}
+.pillar .num{font-size:13px;font-weight:800;color:var(--mint);letter-spacing:.14em}
+.pillar h3{font-size:21px;font-weight:800;color:var(--green-deep);margin:10px 0 6px}
+.pillar .en{font-size:12px;color:#9aa8a3;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.pillar p{color:var(--muted);font-size:15px;margin:0}
+.pillar .ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--mint-soft);color:var(--green);margin-bottom:18px;
+}
+.pillar .ico svg{width:24px;height:24px}
+@media(max-width:880px){.pillars{grid-template-columns:1fr}}
+
+/* ---------- platforms ---------- */
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.platform{
+  background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease;
+}
+.platform:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.platform .shot-box{background:#eef4f1;padding:18px;border-bottom:1px solid var(--line)}
+.platform .shot-box img{border-radius:12px;border:1px solid #dfe7e3;box-shadow:0 12px 26px -18px rgba(11,43,38,.5)}
+.platform .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.platform h3{font-size:22px;font-weight:800;color:var(--green-deep);display:flex;align-items:center;gap:10px}
+.platform .tag{font-size:12px;font-weight:700;color:var(--green);background:var(--mint-soft);border-radius:999px;padding:3px 10px}
+.platform ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:15px}
+.platform ul li{margin-bottom:6px}
+.platform .go{margin-top:auto;font-weight:800;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.platform .go svg{width:16px;height:16px;transition:transform .3s ease}
+.platform:hover .go svg{transform:translateX(-5px)}
+@media(max-width:880px){.platforms{grid-template-columns:1fr}}
+
+/* ---------- courses ---------- */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.course:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#cfe3da}
+.course .cover{aspect-ratio:16/9;overflow:hidden;background:var(--green)}
+.course .cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.course:hover .cover img{transform:scale(1.06)}
+.course .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{align-self:flex-start;font-size:11px;font-weight:700;color:var(--green);background:var(--mint-soft);border-radius:999px;padding:3px 10px}
+.course h3{font-size:16px;font-weight:700;line-height:1.55;color:var(--ink)}
+.course .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.course .meta .free{color:#1e7a4d;font-weight:800}
+@media(max-width:980px){.courses{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.courses{grid-template-columns:1fr}}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.member{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;
+  text-align:center;transition:transform .35s ease,box-shadow .35s ease;
+}
+.member:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.member .avatar{
+  width:104px;height:104px;border-radius:50%;margin:0 auto 16px;overflow:hidden;
+  background:var(--mint-soft);border:3px solid #fff;box-shadow:0 10px 24px -14px rgba(11,43,38,.55);
+}
+.member .avatar img{width:100%;height:100%;object-fit:cover}
+.member h3{font-size:18px;font-weight:800;color:var(--green-deep)}
+.member .role{font-size:13px;color:var(--green-soft);font-weight:700;margin-top:4px}
+.team-note{margin-top:22px;color:var(--muted);font-size:15px}
+.team-note b{color:var(--green-deep)}
+@media(max-width:880px){.team{grid-template-columns:1fr}}
+
+/* ---------- socials ---------- */
+.socials{background:linear-gradient(180deg,#fff, #f1f6f3)}
+.social-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.social{
+  --brand:#123a31;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.social::before{
+  content:"";position:absolute;inset:0;background:var(--brand);opacity:0;transition:opacity .3s ease;
+}
+.social:hover{transform:translateY(-7px);box-shadow:0 22px 44px -26px var(--brand);border-color:transparent}
+.social:hover::before{opacity:.08}
+.social:hover .icon{transform:scale(1.08) rotate(-4deg);color:var(--brand)}
+.social .icon{position:relative;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#f4f7f5;color:#41514b;transition:transform .35s ease,color .35s ease}
+.social .icon svg{width:26px;height:26px}
+.social b{position:relative;font-size:15px;color:var(--ink)}
+.social small{position:relative;color:var(--muted);font-size:12px;direction:ltr}
+@media(max-width:980px){.social-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .social-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .social{padding:18px 12px;gap:8px}
+  .social .icon{width:44px;height:44px;border-radius:13px}
+  .social .icon svg{width:22px;height:22px}
+  .social b{font-size:13.5px}
+  .social small{font-size:11px}
+  .social-grid > a:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* ---------- footer ---------- */
+footer{background:var(--green-deep);color:#c8dbd4;padding:56px 0 34px}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+footer .brand{color:#fff}
+footer .brand img{filter:brightness(0) invert(1)}
+.foot-links{display:flex;flex-wrap:wrap;gap:26px;font-size:14px}
+.foot-links a:hover{color:#fff}
+.foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:#9bb6ad}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.8,.3,1),transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="https://scienceides.app/brand/science-ides-main-mark.svg" alt="شعار Science IDES">
+      <span>Science IDES</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">عن الكيان</a>
+      <a href="#platforms">المنصات</a>
+      <a href="#courses">الكورسات</a>
+      <a href="#team">الفريق</a>
+      <a href="#social">تابعنا</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://edu.scienceides.app/courses" target="_blank" rel="noopener">ابدأ التعلم</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> كيان تعليمي وتقني عربي</span>
+        <h1>نبني المعرفة.<br>نطوّر الناس.<br><span class="accent">نصنع الأثر.</span></h1>
+        <p class="lead">كيان كل من فيه اجتمع ليزكي علمه. من هنا تبدأ لأي مسار: تتعلّم، أو تبني، أو تنضم لفريق. كورسات تطبيقية، منصات شغالة، وكوادر بتتدرّب على شغل حقيقي.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://edu.scienceides.app/courses" target="_blank" rel="noopener">
+            ابدأ التعلم مجانًا
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#platforms">شوف المنصات</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b class="count" data-to="6">0</b><small>كورسات تطبيقية متاحة</small></div>
+          <div class="stat"><b class="count" data-to="3">0</b><small>محاور: تعليم، مشروعات، كوادر</small></div>
+          <div class="stat"><b class="count" data-to="2">0</b><small>منصتان شغالتان الآن</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="orb o1"></span>
+        <span class="orb o2"></span>
+        <div class="shot main"><img src="https://scienceides.app/shots/edu.webp" alt="منصة SCi Edu"></div>
+        <div class="shot sub"><img src="https://scienceides.app/shots/studio.webp" alt="منصة خربشة"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>العلم مسؤولية <i></i> تعلّم · طبّق · شارك <i></i> شهادات موثقة <i></i> منصات حقيقية <i></i> كوادر بتتدرّب <i></i></span>
+      <span>العلم مسؤولية <i></i> تعلّم · طبّق · شارك <i></i> شهادات موثقة <i></i> منصات حقيقية <i></i> كوادر بتتدرّب <i></i></span>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <div class="wrap">
+      <blockquote class="reveal">العلم <em>مسؤولية</em>.</blockquote>
+      <p class="reveal d1">المعرفة الحقيقية لا تكتمل إلا بالتطبيق والمشاركة. Science IDES ليس مجرد مكان للتعلم، بل مساحة للنمو والعمل وصناعة الفرص.</p>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section id="about">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span> هدفنا</span>
+          <h2 class="section-title reveal d1" style="margin-top:14px">ثلاث أفكار تشغّل كل شيء</h2>
+          <p class="section-sub reveal d2">من التعليم للتطبيق لتطوير الكوادر: كل محور بيغذّي اللي بعده، والنتيجة منتجات ومهارات بتتحس.</p>
+        </div>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+          <div class="num">01</div>
+          <h3>التعليم</h3>
+          <div class="en">Education</div>
+          <p>كورسات مجانية في المجالات التقنية والبرمجية، وخرائط تعلّم تبدأ من الأساس وتوصل لمستويات متقدمة، واختبارات وتكليفات عملية، وشهادات قابلة للتحقق.</p>
+        </article>
+        <article class="pillar reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div class="num">02</div>
+          <h3>المشروعات والتطبيق</h3>
+          <div class="en">Studio</div>
+          <p>نحوّل المعرفة النظرية إلى منتجات حقيقية. فريق متعدد التخصصات يبني منصات وأدوات تقنية، ويختبرها مع مستخدمين حقيقيين قبل الإطلاق.</p>
+        </article>
+        <article class="pillar reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="num">03</div>
+          <h3>تطوير الكوادر</h3>
+          <div class="en">Cadres</div>
+          <p>نكتشف المواهب وندرّبها ونمنحها مسؤوليات حقيقية، وكل عضو له رقم وبطاقة عضوية يضيفها لسيرته الذاتية ويقدر أي حد يتحقق منها.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section id="platforms" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span> المنصات</span>
+          <h2 class="section-title reveal d1" style="margin-top:14px">مسارين تحت كيان واحد</h2>
+          <p class="section-sub reveal d2">منصتين شغالين فعلًا، تقدر تفتحهم وتستخدمهم من أول دقيقة.</p>
+        </div>
+      </div>
+      <div class="platforms">
+        <article class="platform reveal">
+          <div class="shot-box"><img src="https://scienceides.app/shots/edu-courses.webp" alt="صفحة الكورسات على منصة SCi Edu"></div>
+          <div class="body">
+            <h3>SCi Edu <span class="tag">للطلاب</span></h3>
+            <ul>
+              <li>كورسات مجانية في التقنية والبرمجة واللغات والمهارات</li>
+              <li>اختبار نهائي وشهادة برمز تحقق رقمي</li>
+              <li>متابعة تقدمك خطوة بخطوة مع مرشد</li>
+            </ul>
+            <a class="go" href="https://edu.scienceides.app/courses" target="_blank" rel="noopener">تصفح الكورسات
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="platform reveal d1">
+          <div class="shot-box"><img src="https://scienceides.app/shots/studio.webp" alt="لوحة تحكم منصة خربشة"></div>
+          <div class="body">
+            <h3>خربشة <span class="tag">للمدرسين</span></h3>
+            <ul>
+              <li>موقع باسمك من قوالب جاهزة وكورسات بفيديو محمي</li>
+              <li>مصنع مذكرات A4 وتصحيح بالكاميرا</li>
+              <li>مساعد ذكي باسم فهد يجاوب من منهجك</li>
+            </ul>
+            <a class="go" href="https://kharbasha.scienceides.app" target="_blank" rel="noopener">اعرف خربشة
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span> الكورسات</span>
+          <h2 class="section-title reveal d1" style="margin-top:14px">كورسات عملناها، ومتاحة مجانًا</h2>
+          <p class="section-sub reveal d2">ستة كورسات تطبيقية على منصة SCi Edu، كلها بشهادة معتمدة ومتابعة للمهام.</p>
+        </div>
+        <a class="btn btn-ghost reveal d2" href="https://edu.scienceides.app/courses" target="_blank" rel="noopener">كل الكورسات</a>
+      </div>
+      <div class="courses" id="course-grid"></div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span> الفريق</span>
+          <h2 class="section-title reveal d1" style="margin-top:14px">الأفراد هم أساس الكيان</h2>
+          <p class="section-sub reveal d2">النخبة المشرفة على إعداد المناهج، التدريب العملي، ومتابعة الطلاب.</p>
+        </div>
+      </div>
+      <div class="team">
+        <article class="member reveal">
+          <div class="avatar"><img src="https://scienceides.app/team/abdalla-elbardesy.svg" alt="عبد الله البرديسي"></div>
+          <h3>عبد الله البرديسي</h3>
+          <div class="role">CEO &amp; Founder</div>
+        </article>
+        <article class="member reveal d1">
+          <div class="avatar"><img src="https://scienceides.app/team/omar-eldeghedy.svg" alt="عمر الدغيدي"></div>
+          <h3>عمر الدغيدي</h3>
+          <div class="role">CTO &amp; Co-Founder</div>
+        </article>
+        <article class="member reveal d2">
+          <div class="avatar"><img src="https://scienceides.app/team/abdalla-rezk.svg" alt="عبد الله رزق"></div>
+          <h3>عبد الله رزق</h3>
+          <div class="role">Head of HR &amp; Penetration Testing</div>
+        </article>
+      </div>
+      <p class="team-note reveal">ومعاهم فريق العمل: <b>زياد</b> للتصميم والهوية البصرية، <b>سلمى محمد خميس</b> للتسويق، <b>سوار يوسف</b> للتصميم وتجربة المستخدم، و<b>بسملة خيري</b> للموارد البشرية والتطوير التنظيمي.</p>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social" class="socials">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span> تابعنا</span>
+          <h2 class="section-title reveal d1" style="margin-top:14px">كل صفحاتنا في مكان واحد</h2>
+          <p class="section-sub reveal d2">محتوى تقني، كورسات، وإعلانات المنصات الجديدة أول ما تنزل.</p>
+        </div>
+      </div>
+      <div class="social-grid">
+        <a class="social reveal" style="--brand:#E1306C" href="https://www.instagram.com/scienceides" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.23 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.07-1.1 0-1.5.2-1.8.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.7-.3 1.8C3.4 8.5 3.4 8.9 3.4 12s0 3.5.07 4.7c0 1.1.2 1.5.3 1.8.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.7.3 1.8.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.5-.2 1.8-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.7.3-1.8.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.5-.3-1.8-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.7-.3-1.8-.3C15.5 4 15.1 4 12 4Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Zm5.1-2.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></span>
+          <b>إنستجرام</b>
+          <small>@scienceides</small>
+        </a>
+        <a class="social reveal d1" style="--brand:#25D366" href="https://whatsapp.com/channel/0029VbB7jbV3QxS0CGHuec0w" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.5 3.68 1.44 5.24L2 22l5.06-1.6a9.8 9.8 0 0 0 4.98 1.36h.01c5.43 0 9.84-4.4 9.84-9.84C21.9 6.4 17.48 2 12.04 2Zm0 17.9a8.1 8.1 0 0 1-4.3-1.24l-.3-.19-3 .95.96-2.93-.2-.3a8.06 8.06 0 0 1-1.24-4.35c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.4a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.05-8.24 8.05Zm4.5-6.04c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.77.96-.14.17-.28.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"/></svg></span>
+          <b>قناة واتساب</b>
+          <small>WhatsApp Channel</small>
+        </a>
+        <a class="social reveal d2" style="--brand:#0A66C2" href="https://www.linkedin.com/company/scides/" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C21.4 8.75 23 10.9 23 14.2V21h-4v-6.1c0-1.46-.52-2.45-1.83-2.45-1 0-1.6.67-1.86 1.32-.1.23-.12.55-.12.87V21h-4V9Z"/></svg></span>
+          <b>لينكد إن</b>
+          <small>Science IDES</small>
+        </a>
+        <a class="social reveal d3" style="--brand:#1877F2" href="https://www.facebook.com/share/1CzvSufJbF/" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></span>
+          <b>فيسبوك</b>
+          <small>Science IDEs</small>
+        </a>
+        <a class="social reveal d3" style="--brand:#FF0000" href="https://youtube.com/@scienceides" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.2-1.4-.8-2c-.75-.8-1.6-.8-2-.85C16.4 4.2 12 4.2 12 4.2h-.01s-4.4 0-7.6.15c-.4.05-1.25.05-2 .85-.6.6-.8 2-.8 2S1.4 8.85 1.4 10.5v1.55c0 1.65.2 3.3.2 3.3s.2 1.4.8 2c.75.8 1.74.77 2.18.86 1.6.15 6.82.2 6.82.2s4.4-.01 7.6-.16c.4-.05 1.25-.05 2-.85.6-.6.8-2 .8-2s.2-1.65.2-3.3V10.5c0-1.65-.2-3.3-.2-3.3ZM9.75 14.35V8.6l5.65 2.89-5.65 2.86Z"/></svg></span>
+          <b>يوتيوب</b>
+          <small>@ScienceIDEs</small>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#top">
+        <img src="https://scienceides.app/brand/science-ides-main-mark.svg" alt="شعار Science IDES">
+        <span>Science IDES</span>
+      </a>
+      <nav class="foot-links">
+        <a href="https://scienceides.app" target="_blank" rel="noopener">الموقع الرئيسي</a>
+        <a href="https://edu.scienceides.app/courses" target="_blank" rel="noopener">الكورسات</a>
+        <a href="https://kharbasha.scienceides.app" target="_blank" rel="noopener">خربشة</a>
+        <a href="mailto:support@scienceides.app">support@scienceides.app</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Science IDES — كيان تعليمي وتقني عربي. جميع الحقوق محفوظة.</span>
+      <span>العلم مسؤولية.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// الكورسات: بيانات من منصة SCi Edu (edu.scienceides.app/courses)
+const COURSES = [
+  {
+    tag: "ذكاء اصطناعي",
+    title: "كورس الأتمتة بالذكاء الاصطناعي: n8n وAI Agents وVibe Coding من الصفر للعميل الأول",
+    meta: "متوسط · 6 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/ai-automation-course.webp"
+  },
+  {
+    tag: "لغات",
+    title: "كورس اللغة الإسبانية للمبتدئين مع Sara Tolba: اتعلم إسباني من الصفر",
+    meta: "مبتدئ · 4 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/spanish-course.webp"
+  },
+  {
+    tag: "عام",
+    title: "كورس أساسيات البرمجة بلغة C++ للمبتدئين: ابدأ برمجة من الصفر",
+    meta: "مبتدئ · 4 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/programming-basics-with-c---course.webp"
+  },
+  {
+    tag: "ذكاء اصطناعي",
+    title: "كورس ICDL with AI: مهارات الحاسب والذكاء الاصطناعي والأمن السيبراني والشبكات",
+    meta: "مبتدئ · 8 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/icdl-with-ai.webp"
+  },
+  {
+    tag: "عام",
+    title: "منحة أساسيات النجاح المهني: التسويق الرقمي والـ Soft Skills مع Blue Camp",
+    meta: "مبتدئ · 4 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/success-basics-grant.webp"
+  },
+  {
+    tag: "برمجة تطبيقات",
+    title: "كورس Flutter و Dart بالعربي: اتعلم برمجة تطبيقات الموبايل من الصفر",
+    meta: "مبتدئ · 8 أسابيع",
+    cover: "https://edu.scienceides.app/course-covers/mobile-course-with-flutter-sciencides.webp"
+  }
+];
+
+const grid = document.getElementById("course-grid");
+COURSES.forEach((c, i) => {
+  const a = document.createElement("a");
+  a.className = "course reveal" + (i % 3 === 1 ? " d1" : i % 3 === 2 ? " d2" : "");
+  a.href = "https://edu.scienceides.app/courses";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = `
+    <div class="cover"><img src="${c.cover}" alt="${c.title}" loading="lazy"></div>
+    <div class="body">
+      <span class="chip">${c.tag}</span>
+      <h3>${c.title}</h3>
+      <div class="meta"><span>${c.meta}</span><span class="free">مجاني · شهادة معتمدة</span></div>
+    </div>`;
+  grid.appendChild(a);
+});
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.14, rootMargin: "0px 0px -60px 0px" });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// counters
+const counters = document.querySelectorAll(".count");
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const to = Number(el.dataset.to);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = to;
+      cio.unobserve(el);
+      return;
+    }
+    const start = performance.now();
+    const dur = 1200;
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    cio.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach((el) => cio.observe(el));
+
+// scroll progress
+const bar = document.getElementById("progress");
+const onScroll = () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  bar.style.width = pct + "%";
+};
+document.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>
